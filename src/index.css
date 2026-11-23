@@ -1,0 +1,51 @@
+:root {
+  --color-pink-light: #ffd3e4;
+  --color-pink: #ff8ab8;
+  --color-yellow: #ffdc5e;
+  --color-lime: #d6f05b;
+  --color-aqua: #aef4e8;
+  --color-lilac: #cdb3fa;
+  --color-cream: #f4ead8;
+  --color-gray: #b8b8b8;
+  --color-gray-dark: #5c5c5c;
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  --color-background: var(--color-pink-light);
+  --color-surface: var(--color-white);
+  --color-primary: var(--color-pink);
+  --color-success: var(--color-lime);
+  --color-warning: var(--color-yellow);
+  --color-info: var(--color-aqua);
+  --color-error: #ff5f5f;
+  --color-on-surface: var(--color-black);
+
+  --border: 3px solid var(--color-black);
+  --radius: 14px;
+  --shadow: 4px 4px 0 var(--color-black);
+
+  --font-title: "Unbounded", sans-serif;
+  --font-body: "Space Mono", monospace;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+button,
+input {
+  font: inherit;
+}
