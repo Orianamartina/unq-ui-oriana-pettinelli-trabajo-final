@@ -9,7 +9,10 @@ const Home = () => {
     return (
         <section className="home">
             <Title>Palabras Encadenadas</Title>
-            <Button onClick={() => navigate("/play")}>Jugar</Button>
+            <div className="home__buttons">
+                <Button onClick={() => navigate("/play")}>Jugar</Button>
+                <Button onClick={() => navigate("/leaderboard")}>Leaderboard</Button>
+            </div>
         </section>
     );
 }

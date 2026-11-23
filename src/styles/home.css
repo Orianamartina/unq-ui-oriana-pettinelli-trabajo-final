@@ -8,3 +8,10 @@
     padding: 0 16px;
     box-sizing: border-box;
 }
+
+.home__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}

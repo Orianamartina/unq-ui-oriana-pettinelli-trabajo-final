@@ -38,5 +38,42 @@
 .end__value {
     font-family: var(--font-title);
     font-weight: 800;
-    font-size: 48px;
+    font-size: clamp(32px, 9vw, 48px);
+}
+
+.end__form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.end__record {
+    margin: 0;
+    font-family: var(--font-title);
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.end__fields {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.end__input {
+    flex: 1;
+    min-width: 0;
+}
+
+.end__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
 }

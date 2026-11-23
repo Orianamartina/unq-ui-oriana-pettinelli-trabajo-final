@@ -63,6 +63,7 @@ const Play = () => {
                     onChange={handleChange}
                     placeholder="Escribí una palabra"
                     className="play__input"
+                    maxLength={20}
                     autoFocus
                 />
                 <Button type="submit" hasError={error !== null}>Enviar</Button>

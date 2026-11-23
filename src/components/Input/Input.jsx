@@ -1,6 +1,6 @@
 import "./Input.css";
 
-const Input = ({ id, name, type = "text", value, onChange, placeholder = "", className = "", autoFocus }) => {
+const Input = ({ id, name, type = "text", value, onChange, placeholder = "", className = "", autoFocus, maxLength }) => {
     return (
         <input
             id={id}
@@ -11,6 +11,7 @@ const Input = ({ id, name, type = "text", value, onChange, placeholder = "", cla
             placeholder={placeholder}
             className={`input ${className}`}
             autoFocus={autoFocus}
+            maxLength={maxLength}
         />
     );
 }

@@ -18,5 +18,5 @@
 .score__value {
     font-family: var(--font-title);
     font-weight: 800;
-    font-size: 24px;
+    font-size: clamp(18px, 5vw, 24px);
 }

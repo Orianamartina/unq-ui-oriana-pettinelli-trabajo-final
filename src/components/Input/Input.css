@@ -5,7 +5,7 @@
     box-shadow: var(--shadow);
     background-color: var(--color-surface);
     color: var(--color-on-surface);
-    font-size: 18px;
+    font-size: clamp(16px, 4vw, 18px);
     outline: none;
 }
 
