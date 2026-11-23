@@ -3,15 +3,26 @@ import "../styles/play.css";
 import Input from "../components/Input/Input";
 import Button from "../components/Button/Button";
 import Countdown from "../components/Countdown/Countdown";
+import WordChain from "../components/WordChain/WordChain";
 import { useCounter } from "../hooks/useCounter";
+import { useGame } from "../hooks/useGame";
 
 const Play = () => {
     const countdown = useCounter(3);
     const timer = useCounter(15, countdown.isFinished);
+    const { words, error, submitWord, clearError } = useGame();
     const [word, setWord] = useState("");
+
+    const handleChange = (event) => {
+        setWord(event.target.value);
+        clearError();
+    };
 
     const handleSubmit = (event) => {
         event.preventDefault();
+        if (submitWord(word)) {
+            setWord("");
+        }
     };
 
     if (!countdown.isFinished) {
@@ -27,18 +38,22 @@ const Play = () => {
             <div className="play__timer">
                 <Countdown count={timer.count} size="small" />
             </div>
+            <WordChain words={words} />
             <form className="play__form" onSubmit={handleSubmit}>
                 <Input
                     id="word"
                     name="word"
                     value={word}
-                    onChange={(e) => setWord(e.target.value)}
+                    onChange={handleChange}
                     placeholder="Escribí una palabra"
                     className="play__input"
                     autoFocus
                 />
-                <Button type="submit">Enviar</Button>
+                <Button type="submit" hasError={error !== null}>Enviar</Button>
             </form>
+            <div className="play__message">
+                {error && <p className="play__error">{error}</p>}
+            </div>
         </section>
     );
 }

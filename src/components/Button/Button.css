@@ -28,3 +28,17 @@
     transform: none;
     box-shadow: var(--shadow);
 }
+
+.button--error {
+    background-color: var(--color-error);
+    animation: button-pop 0.4s ease-out;
+}
+
+@keyframes button-pop {
+    from {
+        transform: scale(1.2);
+    }
+    to {
+        transform: scale(1);
+    }
+}
