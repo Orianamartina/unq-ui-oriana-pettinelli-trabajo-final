@@ -1,0 +1,30 @@
+.button {
+    padding: 12px 32px;
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background-color: var(--color-warning);
+    color: var(--color-on-surface);
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: 20px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--color-black);
+}
+
+.button:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: var(--shadow);
+}
