@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import "../styles/play.css";
 import Input from "../components/Input/Input";
 import Button from "../components/Button/Button";
@@ -7,12 +8,22 @@ import Score from "../components/Score/Score";
 import WordChain from "../components/WordChain/WordChain";
 import { useCounter } from "../hooks/useCounter";
 import { useGame } from "../hooks/useGame";
+import { useGameContext } from "../hooks/useGameContext";
 
 const Play = () => {
     const countdown = useCounter(3);
     const timer = useCounter(15, countdown.isFinished);
     const { words, score, error, submitWord, clearError } = useGame();
     const [word, setWord] = useState("");
+    const navigate = useNavigate();
+    const { setResult } = useGameContext();
+
+    useEffect(() => {
+        if (timer.isFinished) {
+            setResult({ score, wordsCount: words.length });
+            navigate("/end", { replace: true });
+        }
+    }, [timer.isFinished, navigate, setResult, score, words.length]);
 
     const handleChange = (event) => {
         setWord(event.target.value);
