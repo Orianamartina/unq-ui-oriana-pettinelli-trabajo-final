@@ -31,6 +31,12 @@
     transform: translateX(-50%);
 }
 
+.play__score {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+}
+
 .play__message {
     min-height: 48px;
 }

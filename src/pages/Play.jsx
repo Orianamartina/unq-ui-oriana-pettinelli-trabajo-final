@@ -3,6 +3,7 @@ import "../styles/play.css";
 import Input from "../components/Input/Input";
 import Button from "../components/Button/Button";
 import Countdown from "../components/Countdown/Countdown";
+import Score from "../components/Score/Score";
 import WordChain from "../components/WordChain/WordChain";
 import { useCounter } from "../hooks/useCounter";
 import { useGame } from "../hooks/useGame";
@@ -10,7 +11,7 @@ import { useGame } from "../hooks/useGame";
 const Play = () => {
     const countdown = useCounter(3);
     const timer = useCounter(15, countdown.isFinished);
-    const { words, error, submitWord, clearError } = useGame();
+    const { words, score, error, submitWord, clearError } = useGame();
     const [word, setWord] = useState("");
 
     const handleChange = (event) => {
@@ -22,6 +23,7 @@ const Play = () => {
         event.preventDefault();
         if (submitWord(word)) {
             setWord("");
+            timer.reset();
         }
     };
 
@@ -37,6 +39,9 @@ const Play = () => {
         <section className="play">
             <div className="play__timer">
                 <Countdown count={timer.count} size="small" />
+            </div>
+            <div className="play__score">
+                <Score score={score} />
             </div>
             <WordChain words={words} />
             <form className="play__form" onSubmit={handleSubmit}>

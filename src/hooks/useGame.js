@@ -18,6 +18,8 @@ export function useGame() {
     const [words, setWords] = useState([]);
     const [error, setError] = useState(null);
 
+    const score = words.reduce((total, word) => total + word.length, 0);
+
     const submitWord = (input) => {
         const word = input.trim().toLowerCase();
         const lastWord = words[words.length - 1];
@@ -43,5 +45,5 @@ export function useGame() {
 
     const clearError = () => setError(null);
 
-    return { words, error, submitWord, clearError };
+    return { words, score, error, submitWord, clearError };
 }
