@@ -1,4 +1,4 @@
-.score {
+.stat {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -9,13 +9,13 @@
     background-color: var(--color-success);
 }
 
-.score__label {
+.stat__label {
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
 }
 
-.score__value {
+.stat__value {
     font-family: var(--font-title);
     font-weight: 800;
     font-size: clamp(18px, 5vw, 24px);

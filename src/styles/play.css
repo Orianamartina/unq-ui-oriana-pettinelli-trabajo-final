@@ -31,6 +31,12 @@
     transform: translateX(-50%);
 }
 
+.play__words {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+}
+
 .play__score {
     position: absolute;
     top: 24px;
