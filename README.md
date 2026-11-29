@@ -1,4 +1,5 @@
-# Palabras Encadenadas
+<img width="899" height="93" alt="image" src="https://github.com/user-attachments/assets/97d1018a-9348-4ac6-80fb-5be91b699428" />
+
 
 Trabajo Final Integrador de UIs (UNQ) - 2°C 2026.
 
