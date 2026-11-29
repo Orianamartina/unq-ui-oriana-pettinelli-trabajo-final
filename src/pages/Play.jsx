@@ -6,13 +6,11 @@ import Button from "../components/Button/Button";
 import Countdown from "../components/Countdown/Countdown";
 import Stat from "../components/Stat/Stat";
 import WordChain from "../components/WordChain/WordChain";
-import { useCounter } from "../hooks/useCounter";
 import { useGame } from "../hooks/useGame";
 import { useGameContext } from "../hooks/useGameContext";
 
 const Play = () => {
-    const countdown = useCounter(3);
-    const { words, score, error, validating, timeLeft, isGameOver, submitWord, clearError } = useGame(countdown.isFinished);
+    const { words, score, error, validating, timeLeft, isGameOver, submitWord, clearError } = useGame();
     const [word, setWord] = useState("");
     const navigate = useNavigate();
     const { setResult } = useGameContext();
@@ -36,19 +34,13 @@ const Play = () => {
         }
     };
 
-    if (!countdown.isFinished) {
-        return (
-            <section className="play">
-                <Countdown count={countdown.count} />
-            </section>
-        );
-    }
-
     return (
         <section className="play">
-            <div className="play__timer">
-                <Countdown count={timeLeft} size="small" />
-            </div>
+            {words.length > 0 && (
+                <div className="play__timer">
+                    <Countdown count={timeLeft} />
+                </div>
+            )}
             <div className="play__words">
                 <Stat label="Palabras" value={words.length} />
             </div>

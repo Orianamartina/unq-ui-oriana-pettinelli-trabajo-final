@@ -1,8 +1,8 @@
 import "./Countdown.css";
 
-const Countdown = ({ count, size = "large" }) => {
+const Countdown = ({ count }) => {
     return (
-        <p key={count} className={`countdown countdown--${size}`}>
+        <p key={count} className="countdown">
             {count}
         </p>
     );

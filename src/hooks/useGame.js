@@ -18,11 +18,11 @@ const getFirstLetter = (word) => removeAccent(word[0]);
 
 const getLastLetter = (word) => removeAccent(word[word.length - 1]);
 
-export function useGame(isRunning) {
+export function useGame() {
     const [words, setWords] = useState([]);
     const [error, setError] = useState(null);
     const [validating, setValidating] = useState(false);
-    const timer = useCounter(TURN_SECONDS, isRunning);
+    const timer = useCounter(TURN_SECONDS, words.length > 0);
 
     const score = words.reduce((total, word) => total + word.length, 0);
 

@@ -12,7 +12,7 @@ Juego de palabras encadenadas hecho en React: el objetivo es formar la cadena m√
 ## Instalaci√≥n
 
 ```bash
-git clone https://github.com/orianamartina/unq-ui-oriana-pettinelli-trabajo-final.git
+git clone https://github.com/Orianamartina/unq-ui-oriana-pettinelli-trabajo-final.git
 cd unq-ui-oriana-pettinelli-trabajo-final
 npm install
 ```
