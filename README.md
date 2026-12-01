@@ -20,7 +20,7 @@ npm install
 
 ## Variables de entorno
 
-La aplicación necesita la variable `VITE_API_URL` con la URL de la API de validación de palabras. Antes de ejecutarla, copiar el archivo de ejemplo:
+La aplicación necesita la variable `VITE_API_URL` con la URL de la API de validación de palabras. Antes de ejecutarla, copiar el archivo de ejemplo y reemplazar el valor de `VITE_API_URL` en `.env` por esa URL:
 
 ```bash
 cp .env.example .env
