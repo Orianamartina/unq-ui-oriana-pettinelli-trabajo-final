@@ -10,8 +10,28 @@
     box-sizing: border-box;
     list-style: none;
     overflow-y: auto;
-    scrollbar-width: none;
     mask-image: linear-gradient(to bottom, transparent, black 70%);
+}
+
+.word-chain::-webkit-scrollbar {
+    width: 8px;
+}
+
+.word-chain::-webkit-scrollbar-track {
+    border-radius: 4px;
+    background-color: var(--color-surface);
+}
+
+.word-chain::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: var(--color-black);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .word-chain {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-black) var(--color-surface);
+    }
 }
 
 .word-chain__word {
